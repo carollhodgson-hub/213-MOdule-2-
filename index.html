@@ -251,6 +251,7 @@ td {
   </p>
 </div>
 ```html
+```html
 <!-- SECTION 4 -->
 
 <div class="card">
@@ -259,8 +260,6 @@ td {
   <p>
     Families do not only manage money. They also manage time. Try building a realistic 24-hour day for a working parent.
   </p>
-
-  <p><strong>Choose how many hours go to each responsibility:</strong></p>
 
   <table>
     <tr><td>😴 Sleep</td><td><input id="sleep" type="number" value="7"></td></tr>
@@ -284,127 +283,67 @@ td {
     When paid work, caregiving, housework, commuting, and emotional support all compete for the same limited time, families may experience <strong>role overload</strong> and <strong>work-family conflict</strong>.
   </p>
 </div>
-```
-
-<div class="card" style="text-align:center;background:#173b57;color:white;">
-  <h2>⏰ Coming Next</h2>
-  <p>
-    The next section will be the <strong>Family Time Challenge</strong>, where students try to fit work, sleep, child care, commuting, housework, and family time into one 24-hour day.
-  </p>
-</div>
 
 </div>
 
 <script>
 function calculateBudget(){
   let income = 4200;
-
   let rent = Number(document.getElementById("rent").value);
   let food = Number(document.getElementById("food").value);
   let transport = Number(document.getElementById("transport").value);
   let childcare = Number(document.getElementById("childcare").value);
   let health = Number(document.getElementById("health").value);
   let utilities = Number(document.getElementById("utilities").value);
-
   let expenses = rent + food + transport + childcare + health + utilities;
   let remaining = income - expenses;
-  let result = "";
 
   if(remaining > 500){
-    result =
-    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid green;border-radius:8px;'>" +
-    "<h3>😊 Family Budget Stable</h3>" +
-    "<p>Money Remaining: <strong>$" + remaining + "</strong></p>" +
-    "<p>This family has some financial flexibility and can better handle emergencies.</p>" +
-    "</div>";
+    document.getElementById("budgetResult").innerHTML =
+    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid green;border-radius:8px;'><h3>😊 Family Budget Stable</h3><p>Money Remaining: <strong>$" + remaining + "</strong></p><p>This family has some financial flexibility.</p></div>";
+  } else if(remaining >= 0){
+    document.getElementById("budgetResult").innerHTML =
+    "<div style='background:#fff7df;padding:20px;border-left:8px solid #d9a400;border-radius:8px;'><h3>😬 Tight Budget</h3><p>Money Remaining: <strong>$" + remaining + "</strong></p><p>One unexpected expense could create financial stress.</p></div>";
+  } else {
+    document.getElementById("budgetResult").innerHTML =
+    "<div style='background:#fdeaea;padding:20px;border-left:8px solid red;border-radius:8px;'><h3>⚠️ Budget Deficit</h3><p>Short By: <strong>$" + Math.abs(remaining) + "</strong></p><p>The family cannot cover monthly expenses without changes.</p></div>";
   }
-  else if(remaining >= 0){
-    result =
-    "<div style='background:#fff7df;padding:20px;border-left:8px solid #d9a400;border-radius:8px;'>" +
-    "<h3>😬 Tight Budget</h3>" +
-    "<p>Money Remaining: <strong>$" + remaining + "</strong></p>" +
-    "<p>One unexpected expense could create financial stress.</p>" +
-    "</div>";
-  }
-  else{
-    result =
-    "<div style='background:#fdeaea;padding:20px;border-left:8px solid red;border-radius:8px;'>" +
-    "<h3>⚠️ Budget Deficit</h3>" +
-    "<p>Short By: <strong>$" + Math.abs(remaining) + "</strong></p>" +
-    "<p>The family cannot cover monthly expenses without reducing costs, increasing income, or taking on debt.</p>" +
-    "</div>";
-  }
-
-  document.getElementById("budgetResult").innerHTML = result;
 }
 
 function familyChoice(choice){
   let result = "";
 
   if(choice === "work"){
-    result =
-    "<div style='background:#e8f1f8;padding:22px;border-left:8px solid #173b57;border-radius:8px;'>" +
-    "<h3>💼 Keep Working</h3>" +
-    "<p>This keeps the parent connected to the labor force and may protect long-term income and retirement benefits.</p>" +
-    "<p><strong>Tradeoff:</strong> Most of the monthly income may go directly to child care.</p>" +
-    "</div>";
+    result = "<div style='background:#e8f1f8;padding:22px;border-left:8px solid #173b57;border-radius:8px;'><h3>💼 Keep Working</h3><p>This keeps the parent connected to the labor force.</p><p><strong>Tradeoff:</strong> Most income may go to child care.</p></div>";
   }
 
   if(choice === "home"){
-    result =
-    "<div style='background:#e8f7ec;padding:22px;border-left:8px solid #245342;border-radius:8px;'>" +
-    "<h3>🏠 Stay Home</h3>" +
-    "<p>This may reduce child care costs and allow one parent to provide full-time care.</p>" +
-    "<p><strong>Tradeoff:</strong> The family loses income, work experience, and future earning power.</p>" +
-    "</div>";
+    result = "<div style='background:#e8f7ec;padding:22px;border-left:8px solid #245342;border-radius:8px;'><h3>🏠 Stay Home</h3><p>This may reduce child care costs.</p><p><strong>Tradeoff:</strong> The family loses income and future earning power.</p></div>";
   }
 
   if(choice === "nights"){
-    result =
-    "<div style='background:#fff2e6;padding:22px;border-left:8px solid #70421f;border-radius:8px;'>" +
-    "<h3>🌙 Work Nights</h3>" +
-    "<p>This may reduce child care costs by allowing parents to work opposite schedules.</p>" +
-    "<p><strong>Tradeoff:</strong> Parents may experience exhaustion, less couple time, and role overload.</p>" +
-    "</div>";
+    result = "<div style='background:#fff2e6;padding:22px;border-left:8px solid #70421f;border-radius:8px;'><h3>🌙 Work Nights</h3><p>This may reduce child care costs.</p><p><strong>Tradeoff:</strong> Parents may experience exhaustion and role overload.</p></div>";
   }
 
   if(choice === "family"){
-    result =
-    "<div style='background:#f9eef2;padding:22px;border-left:8px solid #743449;border-radius:8px;'>" +
-    "<h3>👵 Ask Family for Help</h3>" +
-    "<p>This may reduce child care costs and strengthen family support.</p>" +
-    "<p><strong>Tradeoff:</strong> Not every family has relatives nearby, available, healthy, or willing to provide care.</p>" +
-    "</div>";
+    result = "<div style='background:#f9eef2;padding:22px;border-left:8px solid #743449;border-radius:8px;'><h3>👵 Ask Family for Help</h3><p>This may reduce child care costs.</p><p><strong>Tradeoff:</strong> Not every family has relatives available.</p></div>";
   }
 
   document.getElementById("choiceResult").innerHTML = result;
 }
 
 function wealthChoice(choice){
-  let result = "";
-
   if(choice === "A"){
-    result =
-    "<div style='background:#fdeaea;padding:20px;border-left:8px solid #c0392b;border-radius:8px;'>" +
-    "<h3>❌ Not Quite</h3>" +
-    "<p>Family A earns the same income, but they have very little savings.</p>" +
-    "<p>A $3,000 emergency could create debt or missed bills.</p>" +
-    "</div>";
+    document.getElementById("wealthResult").innerHTML =
+    "<div style='background:#fdeaea;padding:20px;border-left:8px solid #c0392b;border-radius:8px;'><h3>❌ Not Quite</h3><p>Family A has very little savings, so the emergency could create debt or missed bills.</p></div>";
   }
 
   if(choice === "B"){
-    result =
-    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid #27ae60;border-radius:8px;'>" +
-    "<h3>✅ Correct!</h3>" +
-    "<p>Family B earns the same income but has accumulated wealth.</p>" +
-    "<p>The repair is still inconvenient, but it does not disrupt daily survival in the same way.</p>" +
-    "</div>";
+    document.getElementById("wealthResult").innerHTML =
+    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid #27ae60;border-radius:8px;'><h3>✅ Correct!</h3><p>Family B has accumulated wealth, so the repair is less disruptive.</p></div>";
   }
-
-  document.getElementById("wealthResult").innerHTML = result;
 }
-</script>
-```javascript
+
 function calculateTime(){
   let sleep = Number(document.getElementById("sleep").value);
   let work = Number(document.getElementById("work").value);
@@ -416,69 +355,19 @@ function calculateTime(){
   let total = sleep + work + commute + care + housework + familytime;
   let remaining = 24 - total;
 
-  let result = "";
-
   if(remaining > 2){
-    result =
-    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid green;border-radius:8px;'>" +
-    "<h3>✅ Time Available</h3>" +
-    "<p>Total Hours Used: <strong>" + total + "</strong></p>" +
-    "<p>Hours Remaining: <strong>" + remaining + "</strong></p>" +
-    "<p>This day has some breathing room, but unexpected needs can still create stress.</p>" +
-    "</div>";
+    document.getElementById("timeResult").innerHTML =
+    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid green;border-radius:8px;'><h3>✅ Time Available</h3><p>Total Hours Used: <strong>" + total + "</strong></p><p>Hours Remaining: <strong>" + remaining + "</strong></p></div>";
+  } else if(remaining >= 0){
+    document.getElementById("timeResult").innerHTML =
+    "<div style='background:#fff7df;padding:20px;border-left:8px solid #d9a400;border-radius:8px;'><h3>😬 Very Tight Day</h3><p>Total Hours Used: <strong>" + total + "</strong></p><p>Hours Remaining: <strong>" + remaining + "</strong></p></div>";
+  } else {
+    document.getElementById("timeResult").innerHTML =
+    "<div style='background:#fdeaea;padding:20px;border-left:8px solid red;border-radius:8px;'><h3>⚠️ Role Overload Detected</h3><p>Total Hours Needed: <strong>" + total + "</strong></p><p>Hours Over 24: <strong>" + Math.abs(remaining) + "</strong></p></div>";
   }
-  else if(remaining >= 0){
-    result =
-    "<div style='background:#fff7df;padding:20px;border-left:8px solid #d9a400;border-radius:8px;'>" +
-    "<h3>😬 Very Tight Day</h3>" +
-    "<p>Total Hours Used: <strong>" + total + "</strong></p>" +
-    "<p>Hours Remaining: <strong>" + remaining + "</strong></p>" +
-    "<p>This family has very little time left for rest, emergencies, relationships, or self-care.</p>" +
-    "</div>";
-  }
-  else{
-    result =
-    "<div style='background:#fdeaea;padding:20px;border-left:8px solid red;border-radius:8px;'>" +
-    "<h3>⚠️ Role Overload Detected</h3>" +
-    "<p>Total Hours Needed: <strong>" + total + "</strong></p>" +
-    "<p>Hours Over 24: <strong>" + Math.abs(remaining) + "</strong></p>" +
-    "<p>This shows why families may feel overwhelmed even when they are working hard and making responsible choices.</p>" +
-    "</div>";
-  }
-
-  document.getElementById("timeResult").innerHTML = result;
 }
-```
-<script>
-
-function calculateBudget(){
-
-  ...
-
-}
-
-function familyChoice(choice){
-
-  ...
-
-}
-
-function wealthChoice(choice){
-
-  ...
-
-}
-
-function calculateTime(){
-
-  ...
-
-}
-
 </script>
 
-</body>
-</html>
 </body>
 </html>
 ```
