@@ -1,0 +1,484 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Economy Behind Family Choices</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7f8;
+  color: #24323f;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #173b57, #245342);
+  color: white;
+  padding: 42px;
+  text-align: center;
+  border-radius: 16px;
+}
+
+.hero h1 {
+  font-size: 2.4em;
+  margin-top: 0;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  margin-top: 24px;
+  border-radius: 14px;
+  border: 1px solid #d9d9d9;
+}
+
+.note {
+  background: #fffdf7;
+  border-left: 8px solid #b99a52;
+  padding: 24px;
+  margin-top: 24px;
+  border-radius: 8px;
+}
+
+.blue-note {
+  background: #f7fbff;
+  border-left: 8px solid #173b57;
+  padding: 24px;
+  margin-top: 24px;
+  border-radius: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 18px;
+}
+
+button {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  font-size: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 10px;
+}
+
+.progress-box {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+  border: 1px solid #d8d8d8;
+}
+
+.progress-item {
+  display: inline-block;
+  background: #eef6f2;
+  padding: 8px 12px;
+  margin: 5px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+  <div style="font-size:60px;">💼 👨‍👩‍👧‍👦 📈</div>
+  <h1>The Economy Behind Family Choices</h1>
+  <p style="font-size:1.2em;">
+    An Interactive Sociology of the Family Mini-Chapter
+  </p>
+  <p>
+    Explore how work, wages, child care, wealth, time, and inequality shape family life.
+  </p>
+</div>
+
+<div class="progress-box">
+  <strong>Mini-Chapter Path:</strong><br>
+  <span class="progress-item">💵 Budget Challenge</span>
+  <span class="progress-item">🧩 Family Decisions</span>
+  <span class="progress-item">💰 Wealth vs Income</span>
+  <span class="progress-item">⏰ Time Challenge Coming Next</span>
+</div>
+
+<div class="blue-note">
+  <h2>🧠 Think Like a Sociologist</h2>
+  <p>
+    Many people assume family choices are purely personal. Sociologists ask a deeper question:
+  </p>
+  <p style="font-size:1.2em;text-align:center;">
+    <strong>How do economic structures shape family decisions?</strong>
+  </p>
+</div>
+
+<!-- SECTION 1 -->
+
+<div class="card">
+  <h2 style="color:#173b57;">💵 Family Budget Challenge</h2>
+
+  <p>Meet the Martinez Family.</p>
+
+  <ul>
+    <li>👨 Parent 1 Income: $2,400/month</li>
+    <li>👩 Parent 2 Income: $1,800/month</li>
+    <li>👧 One Child</li>
+  </ul>
+
+  <p><strong>Total Monthly Income: $4,200</strong></p>
+
+  <p>Enter monthly expenses and see what happens.</p>
+
+  <table>
+    <tr><td>🏠 Housing</td><td><input id="rent" type="number" value="1500"></td></tr>
+    <tr><td>🍎 Food</td><td><input id="food" type="number" value="700"></td></tr>
+    <tr><td>🚗 Transportation</td><td><input id="transport" type="number" value="450"></td></tr>
+    <tr><td>👶 Child Care</td><td><input id="childcare" type="number" value="900"></td></tr>
+    <tr><td>💊 Health Care</td><td><input id="health" type="number" value="250"></td></tr>
+    <tr><td>⚡ Utilities & Phone</td><td><input id="utilities" type="number" value="300"></td></tr>
+  </table>
+
+  <button onclick="calculateBudget()" style="background:#173b57;color:white;">
+    Calculate Budget
+  </button>
+
+  <div id="budgetResult" style="margin-top:24px;"></div>
+</div>
+
+<div class="note">
+  <h2>🔎 Sociology Connection</h2>
+  <p>
+    This is called <strong>economic pressure</strong> — the stress families experience when resources do not comfortably meet their needs.
+  </p>
+</div>
+
+<!-- SECTION 2 -->
+
+<div class="card">
+  <h2 style="color:#173b57;">🧩 What Would You Choose?</h2>
+
+  <p>
+    The Martinez Family has a 2-year-old child. One parent earns <strong>$1,500 per month</strong>, but full-time child care costs <strong>$1,200 per month</strong>.
+  </p>
+
+  <p><strong>What would you choose?</strong></p>
+
+  <div class="grid">
+    <button onclick="familyChoice('work')" style="background:#173b57;color:white;">💼 Keep Working</button>
+    <button onclick="familyChoice('home')" style="background:#245342;color:white;">🏠 Stay Home</button>
+    <button onclick="familyChoice('nights')" style="background:#70421f;color:white;">🌙 Work Nights</button>
+    <button onclick="familyChoice('family')" style="background:#743449;color:white;">👵 Ask Family for Help</button>
+  </div>
+
+  <div id="choiceResult" style="margin-top:24px;"></div>
+</div>
+
+<div class="note">
+  <h2>🌿 Sociological Meaning</h2>
+  <p>
+    Families are often not choosing between “good” and “bad” options. They are choosing between different kinds of sacrifice.
+  </p>
+</div>
+
+<!-- SECTION 3 -->
+
+<div class="card">
+  <h2 style="color:#173b57;">💰 Wealth vs. Income Challenge</h2>
+
+  <p>
+    Two families may earn the same income but experience very different levels of security.
+  </p>
+
+  <div class="grid">
+    <div style="background:#eef6f2;padding:20px;border-radius:10px;">
+      <h3>🏠 Family A</h3>
+      <p><strong>Annual Income:</strong> $60,000</p>
+      <p><strong>Savings:</strong> $500</p>
+      <p><strong>Home Ownership:</strong> No</p>
+    </div>
+
+    <div style="background:#fff9e8;padding:20px;border-radius:10px;">
+      <h3>🏡 Family B</h3>
+      <p><strong>Annual Income:</strong> $60,000</p>
+      <p><strong>Savings:</strong> $150,000</p>
+      <p><strong>Home Ownership:</strong> Yes</p>
+    </div>
+  </div>
+
+  <div style="background:#fdeaea;padding:22px;margin-top:24px;border-left:8px solid #c0392b;border-radius:8px;">
+    <h3>🚗 Unexpected Emergency!</h3>
+    <p><strong>Their vehicle breaks down and repairs cost $3,000.</strong></p>
+    <p>Which family is likely to recover more easily?</p>
+
+    <button onclick="wealthChoice('A')" style="background:#245342;color:white;">Choose Family A</button>
+    <button onclick="wealthChoice('B')" style="background:#7b5b1f;color:white;">Choose Family B</button>
+
+    <div id="wealthResult" style="margin-top:20px;"></div>
+  </div>
+</div>
+
+<div class="blue-note">
+  <h2>🧠 Key Concept</h2>
+  <p>
+    <strong>Income</strong> is money coming in. <strong>Wealth</strong> is what a family already owns. Wealth often protects families from emergencies.
+  </p>
+</div>
+```html
+<!-- SECTION 4 -->
+
+<div class="card">
+  <h2 style="color:#173b57;">⏰ Family Time Challenge</h2>
+
+  <p>
+    Families do not only manage money. They also manage time. Try building a realistic 24-hour day for a working parent.
+  </p>
+
+  <p><strong>Choose how many hours go to each responsibility:</strong></p>
+
+  <table>
+    <tr><td>😴 Sleep</td><td><input id="sleep" type="number" value="7"></td></tr>
+    <tr><td>💼 Paid Work</td><td><input id="work" type="number" value="8"></td></tr>
+    <tr><td>🚗 Commuting</td><td><input id="commute" type="number" value="2"></td></tr>
+    <tr><td>👶 Child Care</td><td><input id="care" type="number" value="3"></td></tr>
+    <tr><td>🧹 Housework / Errands</td><td><input id="housework" type="number" value="2"></td></tr>
+    <tr><td>🍽 Family Time / Meals</td><td><input id="familytime" type="number" value="2"></td></tr>
+  </table>
+
+  <button onclick="calculateTime()" style="background:#173b57;color:white;">
+    Build the Day
+  </button>
+
+  <div id="timeResult" style="margin-top:24px;"></div>
+</div>
+
+<div class="note">
+  <h2>🧠 Sociology Connection</h2>
+  <p>
+    When paid work, caregiving, housework, commuting, and emotional support all compete for the same limited time, families may experience <strong>role overload</strong> and <strong>work-family conflict</strong>.
+  </p>
+</div>
+```
+
+<div class="card" style="text-align:center;background:#173b57;color:white;">
+  <h2>⏰ Coming Next</h2>
+  <p>
+    The next section will be the <strong>Family Time Challenge</strong>, where students try to fit work, sleep, child care, commuting, housework, and family time into one 24-hour day.
+  </p>
+</div>
+
+</div>
+
+<script>
+function calculateBudget(){
+  let income = 4200;
+
+  let rent = Number(document.getElementById("rent").value);
+  let food = Number(document.getElementById("food").value);
+  let transport = Number(document.getElementById("transport").value);
+  let childcare = Number(document.getElementById("childcare").value);
+  let health = Number(document.getElementById("health").value);
+  let utilities = Number(document.getElementById("utilities").value);
+
+  let expenses = rent + food + transport + childcare + health + utilities;
+  let remaining = income - expenses;
+  let result = "";
+
+  if(remaining > 500){
+    result =
+    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid green;border-radius:8px;'>" +
+    "<h3>😊 Family Budget Stable</h3>" +
+    "<p>Money Remaining: <strong>$" + remaining + "</strong></p>" +
+    "<p>This family has some financial flexibility and can better handle emergencies.</p>" +
+    "</div>";
+  }
+  else if(remaining >= 0){
+    result =
+    "<div style='background:#fff7df;padding:20px;border-left:8px solid #d9a400;border-radius:8px;'>" +
+    "<h3>😬 Tight Budget</h3>" +
+    "<p>Money Remaining: <strong>$" + remaining + "</strong></p>" +
+    "<p>One unexpected expense could create financial stress.</p>" +
+    "</div>";
+  }
+  else{
+    result =
+    "<div style='background:#fdeaea;padding:20px;border-left:8px solid red;border-radius:8px;'>" +
+    "<h3>⚠️ Budget Deficit</h3>" +
+    "<p>Short By: <strong>$" + Math.abs(remaining) + "</strong></p>" +
+    "<p>The family cannot cover monthly expenses without reducing costs, increasing income, or taking on debt.</p>" +
+    "</div>";
+  }
+
+  document.getElementById("budgetResult").innerHTML = result;
+}
+
+function familyChoice(choice){
+  let result = "";
+
+  if(choice === "work"){
+    result =
+    "<div style='background:#e8f1f8;padding:22px;border-left:8px solid #173b57;border-radius:8px;'>" +
+    "<h3>💼 Keep Working</h3>" +
+    "<p>This keeps the parent connected to the labor force and may protect long-term income and retirement benefits.</p>" +
+    "<p><strong>Tradeoff:</strong> Most of the monthly income may go directly to child care.</p>" +
+    "</div>";
+  }
+
+  if(choice === "home"){
+    result =
+    "<div style='background:#e8f7ec;padding:22px;border-left:8px solid #245342;border-radius:8px;'>" +
+    "<h3>🏠 Stay Home</h3>" +
+    "<p>This may reduce child care costs and allow one parent to provide full-time care.</p>" +
+    "<p><strong>Tradeoff:</strong> The family loses income, work experience, and future earning power.</p>" +
+    "</div>";
+  }
+
+  if(choice === "nights"){
+    result =
+    "<div style='background:#fff2e6;padding:22px;border-left:8px solid #70421f;border-radius:8px;'>" +
+    "<h3>🌙 Work Nights</h3>" +
+    "<p>This may reduce child care costs by allowing parents to work opposite schedules.</p>" +
+    "<p><strong>Tradeoff:</strong> Parents may experience exhaustion, less couple time, and role overload.</p>" +
+    "</div>";
+  }
+
+  if(choice === "family"){
+    result =
+    "<div style='background:#f9eef2;padding:22px;border-left:8px solid #743449;border-radius:8px;'>" +
+    "<h3>👵 Ask Family for Help</h3>" +
+    "<p>This may reduce child care costs and strengthen family support.</p>" +
+    "<p><strong>Tradeoff:</strong> Not every family has relatives nearby, available, healthy, or willing to provide care.</p>" +
+    "</div>";
+  }
+
+  document.getElementById("choiceResult").innerHTML = result;
+}
+
+function wealthChoice(choice){
+  let result = "";
+
+  if(choice === "A"){
+    result =
+    "<div style='background:#fdeaea;padding:20px;border-left:8px solid #c0392b;border-radius:8px;'>" +
+    "<h3>❌ Not Quite</h3>" +
+    "<p>Family A earns the same income, but they have very little savings.</p>" +
+    "<p>A $3,000 emergency could create debt or missed bills.</p>" +
+    "</div>";
+  }
+
+  if(choice === "B"){
+    result =
+    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid #27ae60;border-radius:8px;'>" +
+    "<h3>✅ Correct!</h3>" +
+    "<p>Family B earns the same income but has accumulated wealth.</p>" +
+    "<p>The repair is still inconvenient, but it does not disrupt daily survival in the same way.</p>" +
+    "</div>";
+  }
+
+  document.getElementById("wealthResult").innerHTML = result;
+}
+</script>
+```javascript
+function calculateTime(){
+  let sleep = Number(document.getElementById("sleep").value);
+  let work = Number(document.getElementById("work").value);
+  let commute = Number(document.getElementById("commute").value);
+  let care = Number(document.getElementById("care").value);
+  let housework = Number(document.getElementById("housework").value);
+  let familytime = Number(document.getElementById("familytime").value);
+
+  let total = sleep + work + commute + care + housework + familytime;
+  let remaining = 24 - total;
+
+  let result = "";
+
+  if(remaining > 2){
+    result =
+    "<div style='background:#e8f7ec;padding:20px;border-left:8px solid green;border-radius:8px;'>" +
+    "<h3>✅ Time Available</h3>" +
+    "<p>Total Hours Used: <strong>" + total + "</strong></p>" +
+    "<p>Hours Remaining: <strong>" + remaining + "</strong></p>" +
+    "<p>This day has some breathing room, but unexpected needs can still create stress.</p>" +
+    "</div>";
+  }
+  else if(remaining >= 0){
+    result =
+    "<div style='background:#fff7df;padding:20px;border-left:8px solid #d9a400;border-radius:8px;'>" +
+    "<h3>😬 Very Tight Day</h3>" +
+    "<p>Total Hours Used: <strong>" + total + "</strong></p>" +
+    "<p>Hours Remaining: <strong>" + remaining + "</strong></p>" +
+    "<p>This family has very little time left for rest, emergencies, relationships, or self-care.</p>" +
+    "</div>";
+  }
+  else{
+    result =
+    "<div style='background:#fdeaea;padding:20px;border-left:8px solid red;border-radius:8px;'>" +
+    "<h3>⚠️ Role Overload Detected</h3>" +
+    "<p>Total Hours Needed: <strong>" + total + "</strong></p>" +
+    "<p>Hours Over 24: <strong>" + Math.abs(remaining) + "</strong></p>" +
+    "<p>This shows why families may feel overwhelmed even when they are working hard and making responsible choices.</p>" +
+    "</div>";
+  }
+
+  document.getElementById("timeResult").innerHTML = result;
+}
+```
+<script>
+
+function calculateBudget(){
+
+  ...
+
+}
+
+function familyChoice(choice){
+
+  ...
+
+}
+
+function wealthChoice(choice){
+
+  ...
+
+}
+
+function calculateTime(){
+
+  ...
+
+}
+
+</script>
+
+</body>
+</html>
+</body>
+</html>
+```
